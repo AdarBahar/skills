@@ -1,68 +1,70 @@
 # Issue templates
 
-Use these templates as the content for the tracking issue and each sub-issue. Change the field names to fit the platform (GitHub, GitLab, Jira, and others). Keep them short and easy to scan. A reviewer should understand each issue in less than one minute.
+Use these templates as the content for the tracking issue and each sub-issue. Change the field names to fit the platform (GitHub, GitLab, Jira, and others). Keep the issues short and easy to scan. A reviewer must understand each issue in less than one minute.
+
+Keep the word "maintainability" in the title of the tracking issue. A later run of the skill searches for this word to find the tracker.
 
 ## Tracking issue (parent)
 
 ```
-Title: Code maintainability optimization — analysis & plan
+Title: Code maintainability refactor: analysis and plan
 
 ## Goal
-Make the codebase easier to maintain via pure refactoring — splitting large
-files, extracting functions into their own modules, reducing file/line counts,
-improving separation of concerns. No behavior changes, no security changes.
+Make the codebase easier to maintain with pure refactoring. Split large files,
+move functions into their own modules, and make the responsibilities of the
+files clear. Do not change behavior. Do not change security.
 
 ## Scope
-<repo / subdir surveyed, and anything explicitly out of scope>
+<the repo, directory or module that you surveyed, and the parts that are out of scope>
 
 ## Method
-<how candidates were found: size, churn×size, duplication, cohesion; test/lint
-commands used to verify>
+<how you found the candidates: size, churn and size, duplication, cohesion.
+The test, lint and build commands that verify each change.>
 
-## Prioritized files (10–15)
-A checklist linking each sub-issue so closing them updates this tracker:
+## Prioritized items
+Each line links a sub-issue. When a sub-issue closes, this list updates.
 
-- [ ] #<n> <path> — <High/Med/Low> — <one-line benefit>
+- [ ] #<n> <path> — <High, Medium or Low> — <the benefit in one line>
 - [ ] #<n> <path> — ...
 
 ## Expected benefits
-<smaller review surface, clearer ownership, easier testing, fewer merge
-conflicts — stated concretely>
+<a smaller review surface, clear ownership, easier tests, fewer merge
+conflicts. Give specific examples.>
 
-## Risks / notes
-<files with no test coverage, anything flagged as riskier-than-structural,
-approach to branching & rollback>
+## Risks and notes
+<files with no test coverage, items that are riskier than structural changes,
+the branch and rollback plan>
 ```
 
-## Sub-issue (one per file/priority)
+## Sub-issue (one for each item)
 
 ```
-Title: Optimize <path>
+Title: Refactor <path>: <the change in a few words>
 
 ## Priority
-<High / Medium / Low> — <rationale in one line>
+<High, Medium or Low> — <the reason in one line>
 
 ## Current state
-- Lines: <n>  |  Functions/classes: <n>
-- Problems: <too large / mixed responsibilities / duplicated logic / etc.>
-- Test coverage: <exists / partial / none — how it's exercised>
+- Lines: <n>. Functions or classes: <n>.
+- Problems: <too large, mixed responsibilities, duplicate logic, and others>
+- Test coverage: <full, partial or none. Which tests use this code.>
 
 ## Proposed change
-<Structural / low-risk cleanup>. Specifically:
-- <e.g. split into foo_handlers.ts, foo_db.ts, foo_format.ts by responsibility>
-- <e.g. extract validateX() into shared/validation.ts>
-Behavior and security unchanged.
+<Structural or low-risk cleanup>:
+- <for example: split into foo_handlers.ts, foo_db.ts and foo_format.ts by responsibility>
+- <for example: move validateX() into shared/validation.ts>
+Behavior and security do not change.
 
 ## Benefit
-<concrete maintainability gain>
+<the specific maintainability benefit>
 
 ## Plan
-1. Run tests + lint/build; record passing baseline.
+1. Run the tests, the lint and the build. Record the passing baseline.
 2. <the refactor steps>
-3. Add/update tests: <what, if any>
-4. Rerun tests + lint/build; confirm identical behavior.
-5. Update this issue with results (before/after tests, line delta).
+3. Add or update tests: <which tests, if any>
+4. Run the tests, the lint and the build again. Make sure that the behavior is the same.
+5. Write the results in this issue: the test results before and after, and the change in line count.
 
 ## Risk level
-<Structural — low | Cleanup — low | Flagged — needs approval before implementing>
+<Structural: low | Cleanup: low | Flagged: needs approval before the work starts>
 ```
