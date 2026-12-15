@@ -6,7 +6,7 @@ A Claude skill that turns "make this codebase easier to maintain" into a safe, t
 
 The skill has four phases. You can start at any phase. Claude does the phase that you ask for. It does not force the whole pipeline.
 
-1. **Analyze & prioritize** — surveys the code (file size, churn × size, duplication, cohesion). Assesses the correct level of change for each file. Produces a prioritized list of 10–15 files. Files the list as a tracking issue with one sub-issue for each file (or as markdown, if no issue tracker is connected).
+1. **Analyze & prioritize** — surveys the code (file size, churn × size, duplication, cohesion). Assesses the correct level of change for each file. Produces a prioritized list of up to 10–15 items. After you approve the list, files it as a tracking issue with one sub-issue for each item (or as markdown, if no issue tracker is connected).
 2. **Implement** — works through the issues on a dedicated dev branch, one file at a time. Uses a strict loop of test before, refactor, and test after. Updates the issue after each file.
 3. **Open the PR** — creates one or more PRs that are ready for review. Each PR links every issue, so a merge closes them automatically.
 4. **Code review** — reviews a PR. This phase works alone, so you only give it a PR link. It checks behavior preservation, security, tests, maintainability, and hygiene. It gives findings that are graded by severity.
