@@ -38,6 +38,8 @@ jobs:
       - name: Copy the folder
         run: |
           rsync -a --delete --exclude UPSTREAM.md --exclude AGENTS.md "/tmp/upstream/${UPSTREAM_PATH}/" "${LOCAL_PATH}/"
+          # The copy has no AGENTS.md, so point to rules/ instead.
+          sed -i 's|^For the complete guide with all rules expanded: `AGENTS\.md`$|For the full text of a rule, read its file in `rules/`.|' "${LOCAL_PATH}/SKILL.md"
           git add -A "${LOCAL_PATH}"
           if git diff --cached --quiet; then
             echo "CHANGED=0" >> "$GITHUB_ENV"
