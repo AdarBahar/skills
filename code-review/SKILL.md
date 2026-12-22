@@ -99,7 +99,7 @@ Do these steps exactly:
 3. Use a Haiku agent to view the pull request. Ask the agent to return a summary of the change.
 4. Start 5 parallel review agents to review the change independently: Opus agents for #2 and #3, and Sonnet agents for #1, #4, and #5. Each agent should do the task below. Each agent should return a list of issues and the reason for each issue (for example CLAUDE.md adherence, bug, or historical git context):
    a. Agent #1: Audit the changes to make sure that they comply with the CLAUDE.md. CLAUDE.md is guidance for Claude when it writes code. Not all of its instructions apply to a code review.
-   b. Agent #2: Read the file changes in the pull request. Then do a shallow scan for obvious bugs. Do not read extra context beyond the changes. Look only at the changes. Find large bugs. Do not report small issues and nitpicks. Ignore likely false positives. Also check the items in **Review scope** that apply to the change.
+   b. Agent #2: Read the file changes in the pull request. Then find large bugs. Read the callers and the related features of each change, as **Review scope** says. Do not report small issues and nitpicks. Ignore likely false positives. Also check the items in **Review scope** that apply to the change.
    c. Agent #3: Read the git blame and history of the code that the pull request changed. Use this historical context to find bugs.
    d. Agent #4: Read the previous pull requests that changed these files. Check if any comments on those pull requests also apply to the current pull request.
    e. Agent #5: Read the code comments in the changed files. Make sure that the changes in the pull request comply with the guidance in the comments.
@@ -149,14 +149,14 @@ These are examples of false positives, for the review and scoring steps:
 - Something that looks like a bug but is not a bug
 - Pedantic nitpicks that a senior engineer would not report
 - Issues that a linter, typechecker, or compiler finds (for example missing or incorrect imports, type errors, broken tests, formatting issues, and pedantic style issues like newlines). Do not run these build steps yourself. Assume that CI runs them separately.
-- General code quality issues (for example lack of test coverage, general security issues, and poor documentation), unless CLAUDE.md requires them
+- General code quality issues (for example poor documentation, or a general wish for more tests or security hardening with no concrete defect), unless CLAUDE.md or **Review scope** requires them
 - Issues that CLAUDE.md names, but the code silences on purpose (for example with a lint ignore comment)
 - Changes in functionality that are probably intentional or directly related to the broader change
-- Real issues, but on lines that the user did not change in the pull request
+- Real issues, but on lines that the user did not change in the pull request, unless the change causes the issue
 
 Notes:
 
-- Do not check the build signal. Do not try to build or typecheck the app. These run separately and are not relevant to your code review.
+- The review and scoring agents do not check the build signal. In full mode, only the main session reads the CI state (**CI evidence and verdict**). Do not try to build or typecheck the app. CI does this separately.
 - Use `gh` to work with Github (for example to get a pull request, or to create inline comments). Do not use web fetch.
 - Do not invent findings. If no finding passes, say so.
 - Give each finding a severity, the problem, a reproduction where it helps, and a concrete fix. Write it so another agent can fix it without questions.
